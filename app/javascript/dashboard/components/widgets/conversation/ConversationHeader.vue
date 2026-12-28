@@ -19,6 +19,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import SynapseStatusBadge from 'next/synapseos/SynapseStatusBadge.vue';
 import { emitter } from 'shared/helpers/mitt';
 import { agentClasses } from 'dashboard/helper/synapseos/agentIdentity';
+import { useClientViewer } from 'dashboard/composables/useClientViewer';
 import { useBotControl, FOCUS_REPLY_EDITOR } from './synapseos/useBotControl';
 import { useConversationLead } from './synapseos/useConversationLead';
 
@@ -103,6 +104,7 @@ const hasSlaPolicyId = computed(() => props.chat?.sla_policy_id);
 // CUSTOMIZAÇÃO_SYNAPSEOS
 const { mode, bot, human, minutesLeft, isAutonomous, isCurrentUser } =
   useBotControl();
+const { clientViewer } = useClientViewer();
 const { stageBadge } = useConversationLead(() => props.chat.id);
 
 const botDotClass = computed(() => agentClasses({ name: bot.value?.name }).bg);
@@ -208,13 +210,13 @@ const takeOver = () => emitter.emit(FOCUS_REPLY_EDITOR);
         class="hidden md:flex"
       />
       <Button
-        v-if="isAutonomous"
+        v-if="isAutonomous && !clientViewer"
         size="sm"
         icon="i-lucide-hand"
         :label="$t('SYNAPSEOS.CONVERSATION.CONTROL.TAKE_OVER')"
         @click="takeOver"
       />
-      <MoreActions :conversation-id="currentChat.id" />
+      <MoreActions v-if="!clientViewer" :conversation-id="currentChat.id" />
       <SidepanelSwitch />
     </div>
   </div>

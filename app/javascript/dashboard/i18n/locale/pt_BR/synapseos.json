@@ -56,18 +56,18 @@
       "EMPTY_CHART_TITLE": "Sem atividade ainda",
       "EMPTY_CHART_DESCRIPTION": "Envie ou receba mensagens neste período para preencher o gráfico.",
       "EMPTY_EVENTS_TITLE": "Nenhum alerta ainda",
-      "EMPTY_EVENTS_DESCRIPTION": "Os alertas aparecem aqui quando a Elisa passa leads qualificados para a equipe de vendas.",
+      "EMPTY_EVENTS_DESCRIPTION": "Os alertas aparecem aqui quando a {agent} passa leads qualificados para a equipe de vendas.",
       "KPI": {
         "SHOOTS_PERIOD": "Disparos no período",
         "DEALS_WON": "Negócios ganhos",
         "DEALS_LOST": "Negócios perdidos",
         "REVENUE": "Receita em negociação",
-        "BOT_TAKEOVERS": "Elisa → equipe",
+        "BOT_TAKEOVERS": "{agent} → equipe",
         "CONVERSION_RATE": "Qualificação",
         "DEALS_WON_HINT": "Coluna \"Ganho\" da pipeline · estado atual",
         "CONVERSION_RATE_HINT": "Parcela dos contatos abordados que virou alerta de venda",
         "BOT_TAKEOVERS_HINT": "Leads qualificados passados para a equipe de vendas",
-        "SHOOTS_PERIOD_HINT": "Contatos distintos abordados pela Elisa",
+        "SHOOTS_PERIOD_HINT": "Contatos distintos abordados pela {agent}",
         "DEALS_LOST_HINT": "Coluna \"Perdido\" da pipeline · estado atual",
         "REVENUE_HINT": "Soma dos preços de referência dos veículos nos alertas de venda do período"
       },
@@ -76,7 +76,7 @@
         "MESSAGES_RECEIVED": "Mensagens recebidas",
         "MESSAGES_SENT": "Contatos abordados",
         "AI_RESPONSES": "Respostas da IA",
-        "BOT_TAKEOVERS": "Elisa → equipe",
+        "BOT_TAKEOVERS": "{agent} → equipe",
         "AXIS_VOLUME": "Mensagens e contatos"
       },
       "ALERT_DETAILS": {
@@ -95,7 +95,7 @@
       "DRY_RUN": {
         "TITLE": "Disparos programados hoje",
         "EMPTY_TITLE": "Nada programado ainda",
-        "EMPTY_DESC": "O preview roda às 08:00 e 13:30 (ou sob demanda). Aparece aqui quem a Elisa vai abordar hoje.",
+        "EMPTY_DESC": "O preview roda às 08:00 e 13:30 (ou sob demanda). Aparece aqui quem a {agent} vai abordar hoje.",
         "TYPE": {
           "SHOOT": "Disparo",
           "FOLLOW_UP": "Follow-up"
@@ -115,7 +115,7 @@
         "HINT": "Não reage ao filtro de período",
         "SHOOTS": "Disparos",
         "SCHEDULED": "Programados",
-        "HANDOFFS": "Elisa → equipe"
+        "HANDOFFS": "{agent} → equipe"
       },
       "FUNNEL": {
         "TITLE": "Funil do período",
@@ -126,7 +126,7 @@
         "WON": "Ganhos",
         "STEP_RATE": "{rate} da etapa anterior",
         "EMPTY_TITLE": "Nenhum disparo no período",
-        "EMPTY_DESCRIPTION": "O funil se preenche quando a Elisa aborda contatos no período selecionado."
+        "EMPTY_DESCRIPTION": "O funil se preenche quando a {agent} aborda contatos no período selecionado."
       }
     },
     "METRICS": {

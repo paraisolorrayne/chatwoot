@@ -9,6 +9,10 @@ export const AVAILABLE_CUSTOM_ROLE_PERMISSIONS = [
 
 export const ROLES = ['agent', 'administrator'];
 
+// CUSTOMIZAÇÃO_SYNAPSEOS: pessoa do cliente que só acompanha
+// (AccountUser#synapseos_client_viewer?).
+export const CLIENT_VIEWER_PERMISSION = 'synapseos_client_viewer';
+
 export const CONVERSATION_PERMISSIONS = [
   'conversation_manage',
   'conversation_unassigned_manage',

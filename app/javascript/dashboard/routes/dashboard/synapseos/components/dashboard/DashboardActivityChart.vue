@@ -18,6 +18,7 @@ import { useDashboardFormat } from './useDashboardFormat';
 
 const props = defineProps({
   daily: { type: Array, default: () => [] },
+  agent: { type: String, required: true },
   loading: { type: Boolean, default: false },
 });
 
@@ -82,7 +83,9 @@ const chartData = computed(() => {
       ),
       {
         type: 'bar',
-        label: t('SYNAPSEOS.DASHBOARD.CHART.BOT_TAKEOVERS'),
+        label: t('SYNAPSEOS.DASHBOARD.CHART.BOT_TAKEOVERS', {
+          agent: props.agent,
+        }),
         data: days.map(d => d.bot_takeovers),
         backgroundColor: cssColor('chart-2', 0.7),
         borderWidth: 0,
@@ -115,7 +118,9 @@ const chartOptions = computed(() => {
         ...base.scales.y,
         position: 'right',
         grid: { drawOnChartArea: false },
-        title: axisTitle(t('SYNAPSEOS.DASHBOARD.CHART.BOT_TAKEOVERS')),
+        title: axisTitle(
+          t('SYNAPSEOS.DASHBOARD.CHART.BOT_TAKEOVERS', { agent: props.agent })
+        ),
       },
     },
   };

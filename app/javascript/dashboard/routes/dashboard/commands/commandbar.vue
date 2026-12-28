@@ -10,6 +10,7 @@ import { useInboxHotKeys } from 'dashboard/composables/commands/useInboxHotKeys'
 import { useGoToCommandHotKeys } from 'dashboard/composables/commands/useGoToCommandHotKeys';
 import { useBulkActionsHotKeys } from 'dashboard/composables/commands/useBulkActionsHotKeys';
 import { useConversationHotKeys } from 'dashboard/composables/commands/useConversationHotKeys';
+import { useClientViewer } from 'dashboard/composables/useClientViewer';
 import wootConstants from 'dashboard/constants/globals';
 import {
   GENERAL_EVENTS,
@@ -40,6 +41,7 @@ const { inboxHotKeys } = useInboxHotKeys();
 const { goToCommandHotKeys } = useGoToCommandHotKeys();
 const { bulkActionsHotKeys } = useBulkActionsHotKeys();
 const { conversationHotKeys } = useConversationHotKeys();
+const { clientViewer } = useClientViewer();
 
 const SNOOZE_PARENT_IDS = [
   'snooze_conversation',
@@ -62,6 +64,9 @@ const placeholder = computed(() =>
 const SNOOZE_PRESET_IDS = new Set(Object.values(wootConstants.SNOOZE_OPTIONS));
 
 const hotKeys = computed(() => {
+  if (clientViewer.value) {
+    return [...goToCommandHotKeys.value, ...goToAppearanceHotKeys.value];
+  }
   const allActions = [
     ...dynamicSnoozeActions.value,
     ...inboxHotKeys.value,

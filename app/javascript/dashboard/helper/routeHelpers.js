@@ -1,5 +1,6 @@
 import {
   hasPermissions,
+  isBlockedForClientViewer,
   getUserPermissions,
   getCurrentAccount,
 } from './permissionsHelper';
@@ -13,6 +14,7 @@ import {
 } from 'dashboard/constants/permissions.js';
 
 export const routeIsAccessibleFor = (route, userPermissions = []) => {
+  if (isBlockedForClientViewer(route.name, userPermissions)) return false;
   const { meta: { permissions: routePermissions = [] } = {} } = route;
   return hasPermissions(routePermissions, userPermissions);
 };

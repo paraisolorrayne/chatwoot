@@ -1,3 +1,40 @@
+import { CLIENT_VIEWER_PERMISSION } from 'dashboard/constants/permissions';
+
+// CUSTOMIZAÇÃO_SYNAPSEOS: tudo o que a pessoa do cliente pode abrir: conversas,
+// Dashboard executivo, Base de conhecimento, Suporte, busca e o próprio perfil.
+// Rota nova fica bloqueada para ela até entrar aqui.
+const CLIENT_VIEWER_ROUTES = [
+  'home',
+  'inbox_conversation',
+  'inbox_dashboard',
+  'conversation_through_inbox',
+  'label_conversations',
+  'conversations_through_label',
+  'team_conversations',
+  'conversations_through_team',
+  'folder_conversations',
+  'conversations_through_folders',
+  'conversation_mentions',
+  'conversation_through_mentions',
+  'conversation_unattended',
+  'conversation_through_unattended',
+  'conversation_participating',
+  'conversation_through_participating',
+  'synapseos_dashboard',
+  'synapseos_support',
+  'knowledge_base_index',
+  'profile_settings',
+  'profile_settings_index',
+  'profile_settings_mfa',
+  'search',
+];
+
+export const isClientViewer = (permissions = []) =>
+  permissions.includes(CLIENT_VIEWER_PERMISSION);
+
+export const isBlockedForClientViewer = (routeName, permissions = []) =>
+  isClientViewer(permissions) && !CLIENT_VIEWER_ROUTES.includes(routeName);
+
 export const hasPermissions = (
   requiredPermissions = [],
   availablePermissions = []
@@ -7,7 +44,7 @@ export const hasPermissions = (
   );
 };
 
-export const getCurrentAccount = ({ accounts } = {}, accountId = null) => {
+export const getCurrentAccount = ({ accounts = [] } = {}, accountId = null) => {
   return accounts.find(account => Number(account.id) === Number(accountId));
 };
 

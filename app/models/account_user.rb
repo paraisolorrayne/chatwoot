@@ -55,7 +55,8 @@ class AccountUser < ApplicationRecord
 
   def permissions
     perms = administrator? ? ['administrator'] : ['agent']
-    perms << 'synapseos_dashboard_viewer' if synapseos_dashboard_viewer?
+    perms << 'synapseos_dashboard_viewer' if synapseos_dashboard_viewer? || synapseos_client_viewer?
+    perms << 'synapseos_client_viewer' if synapseos_client_viewer?
     perms << 'synapseos_platform' if synapseos_staff?
     perms << 'synapseos_intelligence' if synapseos_intelligence?
     perms
@@ -84,6 +85,17 @@ class AccountUser < ApplicationRecord
     return false if administrator?
 
     viewers = ENV.fetch('SYNAPSEOS_DASHBOARD_VIEWERS', '').split(',').map { |e| e.strip.downcase }.reject(&:empty?)
+    viewers.include?(user&.email.to_s.downcase)
+  end
+
+  # CUSTOMIZAÇÃO_SYNAPSEOS: pessoa do CLIENTE que acompanha a operação (ex.:
+  # marketing da concessionária). Entra como agente e vê só Caixa de Entrada,
+  # Dashboard executivo, Base de conhecimento (consulta) e Suporte: o frontend
+  # esconde e bloqueia o resto. ENV SYNAPSEOS_CLIENT_VIEWERS, e-mails por vírgula.
+  def synapseos_client_viewer?
+    return false if administrator?
+
+    viewers = ENV.fetch('SYNAPSEOS_CLIENT_VIEWERS', '').split(',').map { |e| e.strip.downcase }.reject(&:empty?)
     viewers.include?(user&.email.to_s.downcase)
   end
 

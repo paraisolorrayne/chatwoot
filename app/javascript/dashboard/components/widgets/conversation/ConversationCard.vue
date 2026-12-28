@@ -7,6 +7,7 @@ import { frontendURL, conversationUrl } from 'dashboard/helper/URLHelper';
 import Avatar from 'next/avatar/Avatar.vue';
 import MessagePreview from './MessagePreview.vue';
 import InboxName from '../InboxName.vue';
+import { useClientViewer } from 'dashboard/composables/useClientViewer';
 import ConversationContextMenu from './contextMenu/Index.vue';
 import TimeAgo from 'dashboard/components/ui/TimeAgo.vue';
 import CardLabels from './conversationCardComponents/CardLabels.vue';
@@ -54,6 +55,7 @@ const router = useRouter();
 const store = useStore();
 
 const hovered = ref(false);
+const { clientViewer } = useClientViewer();
 // CUSTOMIZAÇÃO_SYNAPSEOS — foco por teclado também mostra o checkbox de seleção em massa
 const focused = ref(false);
 const showContextMenu = ref(false);
@@ -218,7 +220,7 @@ const onSelectConversation = checked => {
 };
 
 const openContextMenu = e => {
-  if (!props.enableContextMenu) return;
+  if (!props.enableContextMenu || clientViewer.value) return;
   e.preventDefault();
   emit('contextMenuToggle', true);
   contextMenu.value.x = e.pageX || e.clientX;
@@ -318,7 +320,7 @@ const deleteConversation = () => {
       >
         <template #overlay="{ size }">
           <label
-            v-if="hovered || selected || focused"
+            v-if="!clientViewer && (hovered || selected || focused)"
             class="flex items-center justify-center rounded-full cursor-pointer absolute inset-0 z-10 backdrop-blur-[2px]"
             :style="{ width: `${size}px`, height: `${size}px` }"
             @click.stop

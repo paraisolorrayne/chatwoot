@@ -78,6 +78,15 @@ RSpec.describe Synapseos::DashboardSummaryService do
     end
   end
 
+  describe '#call agent_name' do
+    it 'usa o nome configurado para a conta e Elisa nas demais' do
+      with_modified_env SYNAPSEOS_AGENT_NAMES: "0:Alice, #{account.id}:Iza" do
+        expect(described_class.new(account).call[:agent_name]).to eq('Iza')
+        expect(described_class.new(create(:account)).call[:agent_name]).to eq('Elisa')
+      end
+    end
+  end
+
   describe '#call previous_period' do
     it 'calcula os KPIs de período na janela de mesmo tamanho imediatamente anterior' do
       outgoing_to(create(:contact, account: account), at: 2.days.ago)

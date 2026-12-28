@@ -56,18 +56,18 @@
       "EMPTY_CHART_TITLE": "No activity yet",
       "EMPTY_CHART_DESCRIPTION": "Send or receive messages in this period to fill the chart.",
       "EMPTY_EVENTS_TITLE": "No alerts yet",
-      "EMPTY_EVENTS_DESCRIPTION": "Alerts show up here when Elisa hands qualified leads over to the sales team.",
+      "EMPTY_EVENTS_DESCRIPTION": "Alerts show up here when {agent} hands qualified leads over to the sales team.",
       "KPI": {
         "SHOOTS_PERIOD": "Outreach in period",
         "DEALS_WON": "Deals won",
         "DEALS_LOST": "Deals lost",
         "REVENUE": "Revenue in negotiation",
-        "BOT_TAKEOVERS": "Elisa → team",
+        "BOT_TAKEOVERS": "{agent} → team",
         "CONVERSION_RATE": "Qualification",
         "DEALS_WON_HINT": "\"Won\" column of the pipeline · current state",
         "CONVERSION_RATE_HINT": "Share of contacts reached that became a sales alert",
         "BOT_TAKEOVERS_HINT": "Qualified leads handed over to the sales team",
-        "SHOOTS_PERIOD_HINT": "Distinct contacts Elisa messaged",
+        "SHOOTS_PERIOD_HINT": "Distinct contacts {agent} messaged",
         "DEALS_LOST_HINT": "\"Lost\" column of the pipeline · current state",
         "REVENUE_HINT": "Sum of the reference prices of the vehicles in the period's sales alerts"
       },
@@ -76,7 +76,7 @@
         "MESSAGES_RECEIVED": "Messages received",
         "MESSAGES_SENT": "Contacts reached",
         "AI_RESPONSES": "AI responses",
-        "BOT_TAKEOVERS": "Elisa → team",
+        "BOT_TAKEOVERS": "{agent} → team",
         "AXIS_VOLUME": "Messages and contacts"
       },
       "RECENT_EVENTS": {
@@ -85,7 +85,7 @@
       "DRY_RUN": {
         "TITLE": "Scheduled outreach today",
         "EMPTY_TITLE": "Nothing scheduled yet",
-        "EMPTY_DESC": "The preview runs at 08:00 and 13:30 (or on demand). Shows who Elisa will reach out to today.",
+        "EMPTY_DESC": "The preview runs at 08:00 and 13:30 (or on demand). Shows who {agent} will reach out to today.",
         "TYPE": {
           "SHOOT": "Outreach",
           "FOLLOW_UP": "Follow-up"
@@ -115,7 +115,7 @@
         "HINT": "Doesn't follow the period filter",
         "SHOOTS": "Outreach",
         "SCHEDULED": "Scheduled",
-        "HANDOFFS": "Elisa → team"
+        "HANDOFFS": "{agent} → team"
       },
       "FUNNEL": {
         "TITLE": "Period funnel",
@@ -126,7 +126,7 @@
         "WON": "Won",
         "STEP_RATE": "{rate} of previous step",
         "EMPTY_TITLE": "No outreach in this period",
-        "EMPTY_DESCRIPTION": "The funnel fills up when Elisa reaches contacts in the selected period."
+        "EMPTY_DESCRIPTION": "The funnel fills up when {agent} reaches contacts in the selected period."
       }
     },
     "METRICS": {

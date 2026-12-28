@@ -13,7 +13,7 @@ export default {
           path: '',
           name: 'knowledge_base_index',
           meta: {
-            permissions: ['administrator'],
+            permissions: ['administrator', 'synapseos_client_viewer'],
           },
           component: Index,
         },

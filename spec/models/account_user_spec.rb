@@ -26,6 +26,14 @@ RSpec.describe AccountUser do
       account_user.administrator!
       expect(account_user.permissions).to eq(['administrator'])
     end
+
+    it 'libera a visão de cliente só para os e-mails de SYNAPSEOS_CLIENT_VIEWERS' do
+      with_modified_env SYNAPSEOS_CLIENT_VIEWERS: " outro@x.com, #{account_user.user.email.upcase} " do
+        expect(account_user.permissions).to eq(%w[agent synapseos_dashboard_viewer synapseos_client_viewer])
+        account_user.administrator!
+        expect(account_user.permissions).not_to include('synapseos_client_viewer')
+      end
+    end
   end
 
   describe 'destroy call agent::destroy service' do
