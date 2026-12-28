@@ -95,8 +95,11 @@ class AccountUser < ApplicationRecord
   def synapseos_client_viewer?
     return false if administrator?
 
-    viewers = ENV.fetch('SYNAPSEOS_CLIENT_VIEWERS', '').split(',').map { |e| e.strip.downcase }.reject(&:empty?)
-    viewers.include?(user&.email.to_s.downcase)
+    self.class.synapseos_client_viewer_emails.include?(user&.email.to_s.downcase)
+  end
+
+  def self.synapseos_client_viewer_emails
+    ENV.fetch('SYNAPSEOS_CLIENT_VIEWERS', '').split(',').map { |e| e.strip.downcase }.reject(&:empty?)
   end
 
   def push_event_data

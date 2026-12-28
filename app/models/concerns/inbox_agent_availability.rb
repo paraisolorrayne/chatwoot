@@ -7,7 +7,7 @@ module InboxAgentAvailability
 
     inbox_members
       .joins(:user)
-      .where(users: { id: online_agent_ids })
+      .where(users: { id: online_agent_ids - synapseos_client_viewer_ids })
       .includes(:user)
   end
 
