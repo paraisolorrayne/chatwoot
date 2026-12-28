@@ -8,7 +8,11 @@ import { useStore } from 'vuex';
 import { useI18n } from 'vue-i18n';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import { usePolicy } from 'dashboard/composables/usePolicy';
-import { getUserPermissions } from 'dashboard/helper/permissionsHelper';
+import {
+  getUserPermissions,
+  isBlockedForClientViewer,
+  isClientViewer,
+} from 'dashboard/helper/permissionsHelper';
 import { useRouter } from 'vue-router';
 import { useSidebarKeyboardShortcuts } from './useSidebarKeyboardShortcuts';
 import { vOnClickOutside } from '@vueuse/components';
@@ -60,11 +64,13 @@ const { isAdmin } = useAdmin();
 const router = useRouter();
 const currentUser = useMapGetter('getCurrentUser');
 const accountId = useMapGetter('getCurrentAccountId');
-const isPlatformUser = computed(() =>
-  getUserPermissions(currentUser.value, accountId.value).includes(
-    'synapseos_platform'
-  )
+const userPermissions = computed(() =>
+  getUserPermissions(currentUser.value, accountId.value)
 );
+const isPlatformUser = computed(() =>
+  userPermissions.value.includes('synapseos_platform')
+);
+const clientViewer = computed(() => isClientViewer(userPermissions.value));
 const openPlatform = () =>
   router.push(accountScopedRoute('synapseos_platform'));
 
@@ -220,7 +226,8 @@ const { shouldShow } = usePolicy();
 const canSee = item => {
   if (item.children) return item.children.some(canSee);
   if (!item.to) return false;
-  const { meta = {} } = router.resolve(item.to);
+  const { name, meta = {} } = router.resolve(item.to);
+  if (isBlockedForClientViewer(name, userPermissions.value)) return false;
   return shouldShow(meta.featureFlag, meta.permissions, meta.installationTypes);
 };
 
@@ -606,8 +613,12 @@ const menuSections = computed(() =>
         >
           <span class="i-lucide-search size-4" />
         </RouterLink>
-        <SidebarNotificationBell />
-        <ComposeConversation align-position="right" @close="onComposeClose">
+        <SidebarNotificationBell v-if="!clientViewer" />
+        <ComposeConversation
+          v-if="!clientViewer"
+          align-position="right"
+          @close="onComposeClose"
+        >
           <template #trigger="{ toggle, isOpen }">
             <Button
               icon="i-lucide-pen-line"

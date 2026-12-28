@@ -7,6 +7,7 @@ import {
 } from 'dashboard/composables/store';
 import { useAccount } from 'dashboard/composables/useAccount';
 import { useUISettings } from 'dashboard/composables/useUISettings';
+import { useClientViewer } from 'dashboard/composables/useClientViewer';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 
 import AccordionItem from 'dashboard/components/Accordion/AccordionItem.vue';
@@ -52,6 +53,8 @@ const HIDDEN_SIDEBAR_ITEMS = [
   'contact_notes',
   'conversation_participants',
 ];
+
+const { clientViewer } = useClientViewer();
 
 // Card do lead começa aberto (chave ausente = aberto).
 const isLeadCardOpen = computed(
@@ -185,7 +188,7 @@ onMounted(() => {
             </AccordionItem>
           </div>
           <div
-            v-else-if="element.name === 'conversation_actions'"
+            v-else-if="element.name === 'conversation_actions' && !clientViewer"
             class="conversation--actions"
           >
             <AccordionItem

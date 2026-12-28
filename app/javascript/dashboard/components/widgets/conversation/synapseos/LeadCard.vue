@@ -13,6 +13,7 @@ import SynapseSkeleton from 'next/synapseos/SynapseSkeleton.vue';
 import SynapseEmptyState from 'next/synapseos/SynapseEmptyState.vue';
 import { agentClasses } from 'dashboard/helper/synapseos/agentIdentity';
 import { formatPhone } from 'dashboard/helper/synapseos/phone';
+import { useClientViewer } from 'dashboard/composables/useClientViewer';
 import { useBotControl } from './useBotControl';
 import { useConversationLead } from './useConversationLead';
 
@@ -46,6 +47,8 @@ const SOURCE_KEYS = {
 const { t, locale } = useI18n();
 const accountId = useMapGetter('getCurrentAccountId');
 const currentChat = useMapGetter('getSelectedChat');
+// A pessoa do cliente não abre o Pipeline nem muda a etapa.
+const { clientViewer } = useClientViewer();
 const { bot } = useBotControl();
 const { lead, stage, stageBadge, isLoading, refresh } = useConversationLead(
   () => props.conversationId
@@ -209,6 +212,7 @@ watch(
           {{ $t('SYNAPSEOS.CONVERSATION.LEAD_CARD.NO_STAGE') }}
         </span>
         <router-link
+          v-if="!clientViewer"
           :to="{ name: 'synapseos_pipeline', params: { accountId } }"
           class="inline-flex items-center gap-1 text-xs font-medium text-s-brand-text hover:underline"
         >
@@ -224,7 +228,7 @@ watch(
         <select
           v-model="selectedStageId"
           class="!mb-0 !h-9 text-sm"
-          :disabled="isMoving || !stages.length"
+          :disabled="clientViewer || isMoving || !stages.length"
         >
           <option value="" disabled>
             {{ $t('SYNAPSEOS.CONVERSATION.LEAD_CARD.NO_STAGE') }}

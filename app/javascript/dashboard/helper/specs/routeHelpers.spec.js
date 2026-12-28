@@ -15,6 +15,51 @@ describe('#routeIsAccessibleFor', () => {
   });
 });
 
+describe('#routeIsAccessibleFor pessoa do cliente (synapseos_client_viewer)', () => {
+  const cliente = [
+    'agent',
+    'synapseos_dashboard_viewer',
+    'synapseos_client_viewer',
+  ];
+  const abre = (name, permissions, quem = cliente) =>
+    routeIsAccessibleFor({ name, meta: { permissions } }, quem);
+
+  it('abre conversas, dashboard, base de conhecimento, suporte e perfil', () => {
+    expect(abre('home', ['administrator', 'agent'])).toBe(true);
+    expect(abre('inbox_conversation', ['administrator', 'agent'])).toBe(true);
+    expect(
+      abre('synapseos_dashboard', [
+        'administrator',
+        'synapseos_dashboard_viewer',
+      ])
+    ).toBe(true);
+    expect(
+      abre('knowledge_base_index', ['administrator', 'synapseos_client_viewer'])
+    ).toBe(true);
+    expect(abre('synapseos_support', ['administrator', 'agent'])).toBe(true);
+    expect(abre('profile_settings_index', ['administrator', 'agent'])).toBe(
+      true
+    );
+  });
+
+  it('não abre o que um agente comum abriria, nem pelo endereço', () => {
+    [
+      'synapseos_pipeline',
+      'canned_list',
+      'macros_wrapper',
+      'contacts_dashboard_index',
+      'inbox_view',
+    ].forEach(name => {
+      expect(abre(name, ['administrator', 'agent'])).toBe(false);
+      expect(abre(name, ['administrator', 'agent'], ['agent'])).toBe(true);
+    });
+  });
+
+  it('a lista de rotas não dá permissão a quem não tem', () => {
+    expect(abre('knowledge_base_index', ['administrator'])).toBe(false);
+  });
+});
+
 describe('#defaultRedirectPage', () => {
   const to = {
     params: { accountId: '2' },

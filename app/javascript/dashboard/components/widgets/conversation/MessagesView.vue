@@ -32,6 +32,7 @@ import {
 
 // constants
 import { BUS_EVENTS } from 'shared/constants/busEvents';
+import { useClientViewer } from 'dashboard/composables/useClientViewer';
 import { REPLY_POLICY } from 'shared/constants/links';
 import wootConstants from 'dashboard/constants/globals';
 import { LOCAL_STORAGE_KEYS } from 'dashboard/constants/localStorage';
@@ -48,6 +49,7 @@ export default {
   },
   mixins: [inboxMixin],
   setup() {
+    const { clientViewer } = useClientViewer();
     const conversationPanelRef = ref(null);
     const resizableEditorWrapperRef = ref(null);
     const messagesViewRef = useTemplateRef('messagesViewRef');
@@ -64,6 +66,7 @@ export default {
     provide('contextMenuElementTarget', conversationPanelRef);
 
     return {
+      clientViewer,
       captainTasksEnabled,
       getLabelSuggestions,
       isLabelSuggestionFeatureEnabled,
@@ -511,7 +514,7 @@ export default {
         </div>
       </div>
       <!-- CUSTOMIZAÇÃO_SYNAPSEOS: avisos de janela de resposta logo acima do editor, sem cobrir as mensagens. -->
-      <div ref="replyBannerRef">
+      <div v-if="!clientViewer" ref="replyBannerRef">
         <Banner
           v-if="!currentChat.can_reply"
           color-scheme="alert"
@@ -528,6 +531,7 @@ export default {
         />
       </div>
       <ResizableEditorWrapper
+        v-if="!clientViewer"
         ref="resizableEditorWrapperRef"
         :container-height="Math.max(0, containerHeight - replyBannerHeight)"
       >

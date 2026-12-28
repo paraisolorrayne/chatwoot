@@ -41,6 +41,7 @@ const error = ref(null);
 const updatedAt = ref(null);
 
 const loading = computed(() => !summary.value);
+const agent = computed(() => summary.value?.agent_name || 'Elisa');
 
 const fetchSummary = async () => {
   const days = period.value;
@@ -132,7 +133,9 @@ const heroCards = computed(() => {
       key: 'shoots_period',
       label: t('SYNAPSEOS.DASHBOARD.KPI.SHOOTS_PERIOD'),
       value: formatNumber(k.shoots_period),
-      hint: t('SYNAPSEOS.DASHBOARD.KPI.SHOOTS_PERIOD_HINT'),
+      hint: t('SYNAPSEOS.DASHBOARD.KPI.SHOOTS_PERIOD_HINT', {
+        agent: agent.value,
+      }),
       icon: 'i-lucide-send',
       tone: 'neutral',
       delta: pctDelta(k.shoots_period, p.shoots_period),
@@ -156,7 +159,7 @@ const secondaryCards = computed(() => {
     // Handoff é o objetivo da Elisa: tom de marca, nunca de alerta.
     {
       key: 'bot_takeovers',
-      label: t('SYNAPSEOS.DASHBOARD.KPI.BOT_TAKEOVERS'),
+      label: t('SYNAPSEOS.DASHBOARD.KPI.BOT_TAKEOVERS', { agent: agent.value }),
       value: formatNumber(k.bot_takeovers),
       hint: t('SYNAPSEOS.DASHBOARD.KPI.BOT_TAKEOVERS_HINT'),
       icon: 'i-lucide-user-check',
@@ -210,7 +213,7 @@ const todayStats = computed(() => [
   },
   {
     key: 'handoffs',
-    label: t('SYNAPSEOS.DASHBOARD.TODAY.HANDOFFS'),
+    label: t('SYNAPSEOS.DASHBOARD.TODAY.HANDOFFS', { agent: agent.value }),
     value: formatNumber(kpis.value.bot_takeovers_today),
   },
 ]);
@@ -355,9 +358,14 @@ const errorDescription = computed(() =>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <DashboardFunnel :funnel="summary?.funnel" :loading="loading" />
+          <DashboardFunnel
+            :funnel="summary?.funnel"
+            :agent="agent"
+            :loading="loading"
+          />
           <DashboardActivityChart
             :daily="daily"
+            :agent="agent"
             :loading="loading"
             class="lg:col-span-2"
           />
@@ -366,6 +374,7 @@ const errorDescription = computed(() =>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <DashboardRecentAlerts
             :events="summary?.recent_events || []"
+            :agent="agent"
             :loading="loading"
             :now="updatedAt"
           />
@@ -418,7 +427,9 @@ const errorDescription = computed(() =>
               v-else
               icon="i-lucide-send"
               :title="t('SYNAPSEOS.DASHBOARD.DRY_RUN.EMPTY_TITLE')"
-              :description="t('SYNAPSEOS.DASHBOARD.DRY_RUN.EMPTY_DESC')"
+              :description="
+                t('SYNAPSEOS.DASHBOARD.DRY_RUN.EMPTY_DESC', { agent })
+              "
               size="sm"
               class="px-4"
             />

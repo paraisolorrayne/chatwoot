@@ -3,6 +3,10 @@ import { computed } from 'vue';
 import { useAccount } from 'dashboard/composables/useAccount';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useI18n } from 'vue-i18n';
+import {
+  getUserPermissions,
+  isClientViewer,
+} from 'dashboard/helper/permissionsHelper';
 import ButtonNext from 'next/button/Button.vue';
 import Icon from 'next/icon/Icon.vue';
 import Logo from 'next/icon/Logo.vue';
@@ -30,8 +34,16 @@ const globalConfig = useMapGetter('globalConfig/get');
 
 const userAccounts = useMapGetter('getUserAccounts');
 
+// CUSTOMIZAÇÃO_SYNAPSEOS: a pessoa do cliente nunca vê a lista de contas.
+const clientViewer = computed(() =>
+  isClientViewer(getUserPermissions(currentUser.value, accountId.value))
+);
+
 const showAccountSwitcher = computed(
-  () => userAccounts.value.length > 1 && currentAccount.value.name
+  () =>
+    !clientViewer.value &&
+    userAccounts.value.length > 1 &&
+    currentAccount.value.name
 );
 
 const sortedCurrentUserAccounts = computed(() => {
@@ -94,7 +106,7 @@ const emitNewAccount = () => {
       </button>
     </template>
     <DropdownBody
-      v-if="showAccountSwitcher || isCollapsed"
+      v-if="!clientViewer && (showAccountSwitcher || isCollapsed)"
       class="min-w-80 z-50"
     >
       <DropdownSection :title="t('SIDEBAR_ITEMS.SWITCH_ACCOUNT')">

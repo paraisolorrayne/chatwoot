@@ -1,3 +1,4 @@
+import { computed } from 'vue';
 import { useGoToCommandHotKeys } from '../useGoToCommandHotKeys';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import { useI18n } from 'vue-i18n';
@@ -184,5 +185,24 @@ describe('useGoToCommandHotKeys', () => {
       mockRoutes.some(route => route.featureFlag && cmd.id.includes(route.name))
     );
     expect(disabledFeatureCommands.length).toBe(0);
+  });
+
+  it('deixa só conversas e perfil para a pessoa do cliente', () => {
+    const getters = {
+      getCurrentAccountId: computed(() => 1),
+      getCurrentUser: computed(() => ({
+        accounts: [
+          { id: 1, permissions: ['agent', 'synapseos_client_viewer'] },
+        ],
+      })),
+      'accounts/isFeatureEnabledonAccount': computed(() => () => true),
+    };
+    useMapGetter.mockImplementation(key => getters[key]);
+    useAdmin.mockReturnValue({ isAdmin: { value: false } });
+    const { goToCommandHotKeys } = useGoToCommandHotKeys();
+    expect(goToCommandHotKeys.value.map(({ id }) => id)).toEqual([
+      'goto_conversation_dashboard',
+      'open_profile_settings',
+    ]);
   });
 });

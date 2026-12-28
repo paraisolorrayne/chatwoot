@@ -4,6 +4,10 @@ import { useMapGetter } from 'dashboard/composables/store';
 import { useRouter } from 'vue-router';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import {
+  getUserPermissions,
+  isClientViewer,
+} from 'dashboard/helper/permissionsHelper';
+import {
   ICON_ACCOUNT_SETTINGS,
   ICON_AGENT_REPORTS,
   ICON_APPS,
@@ -22,6 +26,12 @@ import {
 } from 'dashboard/helper/commandbar/icons';
 import { frontendURL } from 'dashboard/helper/URLHelper';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
+
+// CUSTOMIZAÇÃO_SYNAPSEOS: atalhos que a pessoa do cliente pode usar.
+const CLIENT_VIEWER_COMMANDS = [
+  'goto_conversation_dashboard',
+  'open_profile_settings',
+];
 
 const GO_TO_COMMANDS = [
   {
@@ -181,6 +191,7 @@ export function useGoToCommandHotKeys() {
   const { isAdmin } = useAdmin();
 
   const currentAccountId = useMapGetter('getCurrentAccountId');
+  const currentUser = useMapGetter('getCurrentUser');
   const isFeatureEnabledOnAccount = useMapGetter(
     'accounts/isFeatureEnabledonAccount'
   );
@@ -202,6 +213,16 @@ export function useGoToCommandHotKeys() {
 
     if (!isAdmin.value) {
       commands = commands.filter(command => command.role.includes('agent'));
+    }
+
+    if (
+      isClientViewer(
+        getUserPermissions(currentUser.value, currentAccountId.value)
+      )
+    ) {
+      commands = commands.filter(({ id }) =>
+        CLIENT_VIEWER_COMMANDS.includes(id)
+      );
     }
 
     return commands.map(command => ({

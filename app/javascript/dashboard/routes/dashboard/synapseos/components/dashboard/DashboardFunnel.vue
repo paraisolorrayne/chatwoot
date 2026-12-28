@@ -9,6 +9,7 @@ import { useDashboardFormat } from './useDashboardFormat';
 
 const props = defineProps({
   funnel: { type: Object, default: null },
+  agent: { type: String, required: true },
   loading: { type: Boolean, default: false },
 });
 
@@ -75,7 +76,9 @@ const steps = computed(() => {
       v-else-if="!funnel?.disparos"
       icon="i-lucide-filter"
       :title="t('SYNAPSEOS.DASHBOARD.FUNNEL.EMPTY_TITLE')"
-      :description="t('SYNAPSEOS.DASHBOARD.FUNNEL.EMPTY_DESCRIPTION')"
+      :description="
+        t('SYNAPSEOS.DASHBOARD.FUNNEL.EMPTY_DESCRIPTION', { agent })
+      "
       size="sm"
       class="px-4"
     />

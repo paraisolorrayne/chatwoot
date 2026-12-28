@@ -4,6 +4,7 @@ import { useTimeoutFn } from '@vueuse/core';
 import { provideMessageContext } from './provider.js';
 import { useTrack } from 'dashboard/composables';
 import { useMapGetter } from 'dashboard/composables/store';
+import { useClientViewer } from 'dashboard/composables/useClientViewer';
 import { emitter } from 'shared/helpers/mitt';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
@@ -383,8 +384,10 @@ const hasFailed = computed(
     !!props.contentAttributes?.externalError
 );
 
+const { clientViewer } = useClientViewer();
+
 const shouldShowContextMenu = computed(() => {
-  return !props.contentAttributes?.isUnsupported;
+  return !clientViewer.value && !props.contentAttributes?.isUnsupported;
 });
 
 const isBubble = computed(() => {
@@ -451,6 +454,7 @@ const shouldRenderMessage = computed(() => {
 
 function openContextMenu(e) {
   const shouldSkipContextMenu =
+    clientViewer.value ||
     e.target?.classList.contains('skip-context-menu') ||
     ['a', 'img'].includes(e.target?.tagName.toLowerCase());
   if (shouldSkipContextMenu || getSelection().toString()) {
@@ -638,7 +642,7 @@ provideMessageContext({
         <Component :is="componentToRender" />
       </div>
       <MessageError
-        v-if="hasFailed"
+        v-if="hasFailed && !clientViewer"
         class="[grid-area:meta]"
         :class="flexOrientationClass"
         :error="contentAttributes.externalError"

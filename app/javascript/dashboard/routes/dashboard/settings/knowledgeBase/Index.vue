@@ -4,6 +4,7 @@
 import { computed, ref, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
+import { useAdmin } from 'dashboard/composables/useAdmin';
 import VehiclesAPI from 'dashboard/api/synapseosVehicles';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import SynapseBadge from 'next/synapseos/SynapseBadge.vue';
@@ -15,6 +16,8 @@ import VehicleImportDialog from './components/VehicleImportDialog.vue';
 import { TEMPLATE_URL, formatPrice, normalizeText } from './knowledgeBase';
 
 const { t, locale } = useI18n();
+// Quem não é administrador só consulta (a API também recusa a gravação).
+const { isAdmin } = useAdmin();
 
 const vehicles = ref([]);
 const schema = ref(null);
@@ -53,6 +56,10 @@ const openNew = () => {
   editing.value = { disponivel: true, specs: {}, fotos: [], aliases: [] };
 };
 
+const openVehicle = vehicle => {
+  if (isAdmin.value) editing.value = vehicle;
+};
+
 const onSaved = vehicle => {
   const index = vehicles.value.findIndex(v => v.id === vehicle.id);
   if (index === -1) vehicles.value = [...vehicles.value, vehicle];
@@ -88,7 +95,7 @@ onMounted(load);
           vehicles.length ? $t('SYNAPSEOS.KNOWLEDGE.SEARCH') : ''
         "
       >
-        <template #actions>
+        <template v-if="isAdmin" #actions>
           <a
             :href="TEMPLATE_URL"
             download
@@ -160,14 +167,15 @@ onMounted(load);
             <tr
               v-for="vehicle in filtered"
               :key="vehicle.id"
-              class="border-b last:border-b-0 border-s-border hover:bg-s-subtle transition-colors cursor-pointer"
-              @click="editing = vehicle"
+              class="border-b last:border-b-0 border-s-border hover:bg-s-subtle transition-colors"
+              :class="{ 'cursor-pointer': isAdmin }"
+              @click="openVehicle(vehicle)"
             >
               <td class="px-3 py-3">
                 <button
                   type="button"
                   class="reset-base flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-lg"
-                  @click.stop="editing = vehicle"
+                  @click.stop="openVehicle(vehicle)"
                 >
                   <img
                     v-if="vehicle.imagem_url"
@@ -245,13 +253,14 @@ onMounted(load);
       </div>
 
       <VehicleEditorDrawer
+        v-if="isAdmin"
         :vehicle="editing"
         :schema="schema"
         @close="editing = null"
         @saved="onSaved"
         @deleted="onDeleted"
       />
-      <VehicleImportDialog ref="importDialog" @imported="load" />
+      <VehicleImportDialog v-if="isAdmin" ref="importDialog" @imported="load" />
     </template>
   </SettingsLayout>
 </template>

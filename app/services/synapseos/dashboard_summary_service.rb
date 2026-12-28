@@ -12,6 +12,7 @@ module Synapseos
     def call
       {
         period_days: @period_days,
+        agent_name: agent_name,
         period_start: @range.first,
         period_end: @range.last,
         kpis: kpis,
@@ -72,6 +73,13 @@ module Synapseos
     end
 
     private
+
+    # CUSTOMIZAÇÃO_SYNAPSEOS: nome da agente nos textos do dashboard. ENV
+    # SYNAPSEOS_AGENT_NAMES no formato "4:Iza,7:Alice"; sem entrada, Elisa.
+    def agent_name
+      names = ENV.fetch('SYNAPSEOS_AGENT_NAMES', '').split(',').to_h { |pair| pair.split(':', 2).map { |v| v.to_s.strip }.values_at(0, 1) }
+      names[@account.id.to_s].presence || 'Elisa'
+    end
 
     def serialize_alert(event)
       meta = event.metadata.is_a?(Hash) ? event.metadata : {}

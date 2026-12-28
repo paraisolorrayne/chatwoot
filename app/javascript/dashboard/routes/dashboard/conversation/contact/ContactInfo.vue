@@ -7,6 +7,7 @@ import {
 } from 'shared/helpers/CustomErrors';
 import { dynamicTime } from 'shared/helpers/timeHelper';
 import { useAdmin } from 'dashboard/composables/useAdmin';
+import { useClientViewer } from 'dashboard/composables/useClientViewer';
 import ContactInfoRow from './ContactInfoRow.vue';
 import Avatar from 'next/avatar/Avatar.vue';
 import SocialIcons from './SocialIcons.vue';
@@ -50,8 +51,11 @@ export default {
   emits: ['panelClose'],
   setup() {
     const { isAdmin } = useAdmin();
+    // CUSTOMIZAÇÃO_SYNAPSEOS: a pessoa do cliente só consulta o contato.
+    const { clientViewer } = useClientViewer();
     return {
       isAdmin,
+      clientViewer,
     };
   },
   data() {
@@ -182,6 +186,7 @@ export default {
       this.$refs.mergeModal?.open();
     },
     startEditingName() {
+      if (this.clientViewer) return;
       this.editName = this.contact.name || '';
       this.isEditingName = true;
       this.$nextTick(() => {
@@ -267,11 +272,13 @@ export default {
           <h3
             v-else
             class="group/name flex-shrink max-w-full min-w-0 my-0 text-base capitalize break-words text-s-primary cursor-pointer hover:text-s-primary/80"
-            :title="$t('CONTACT_PANEL.CLICK_TO_EDIT')"
+            :class="{ '!cursor-default': clientViewer }"
+            :title="clientViewer ? '' : $t('CONTACT_PANEL.CLICK_TO_EDIT')"
             @click="startEditingName"
           >
             {{ contact.name }}
             <span
+              v-if="!clientViewer"
               class="i-lucide-pencil text-xs text-s-muted opacity-0 group-hover/name:opacity-100 transition-opacity ml-1 align-middle"
             />
           </h3>
@@ -286,6 +293,7 @@ export default {
               class="i-lucide-info text-sm text-s-muted"
             />
             <a
+              v-if="!clientViewer"
               :href="contactProfileLink"
               target="_blank"
               rel="noopener nofollow noreferrer"
@@ -353,7 +361,7 @@ export default {
           <SocialIcons :social-profiles="socialProfiles" />
         </div>
       </div>
-      <div class="flex items-center w-full mt-0.5 gap-2">
+      <div v-if="!clientViewer" class="flex items-center w-full mt-0.5 gap-2">
         <ComposeConversation
           :contact-id="String(contact.id)"
           is-modal

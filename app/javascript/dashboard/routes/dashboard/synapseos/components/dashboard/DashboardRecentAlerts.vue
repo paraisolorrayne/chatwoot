@@ -12,6 +12,7 @@ import { useDashboardFormat } from './useDashboardFormat';
 
 const props = defineProps({
   events: { type: Array, default: () => [] },
+  agent: { type: String, required: true },
   loading: { type: Boolean, default: false },
   // Momento da última atualização: base do tempo relativo ("há 5 min").
   now: { type: Number, default: null },
@@ -103,7 +104,9 @@ const conversationRoute = computed(() => ({
       v-else
       icon="i-lucide-bell"
       :title="t('SYNAPSEOS.DASHBOARD.EMPTY_EVENTS_TITLE')"
-      :description="t('SYNAPSEOS.DASHBOARD.EMPTY_EVENTS_DESCRIPTION')"
+      :description="
+        t('SYNAPSEOS.DASHBOARD.EMPTY_EVENTS_DESCRIPTION', { agent })
+      "
       size="sm"
       class="px-4"
     />
