@@ -163,7 +163,7 @@ class Inbox < ApplicationRecord
   end
 
   def assignable_agents
-    (account.users.where(id: members.select(:user_id)) + account.administrators).uniq
+    (account.users.where(id: members.select(:user_id)).where.not(id: synapseos_client_viewer_ids) + account.administrators).uniq
   end
 
   def active_bot?
@@ -196,7 +196,16 @@ class Inbox < ApplicationRecord
   end
 
   def member_ids_with_assignment_capacity
-    members.ids
+    members.ids - synapseos_client_viewer_ids
+  end
+
+  # CUSTOMIZAÇÃO_SYNAPSEOS: a pessoa do cliente entra na caixa só para ler;
+  # nunca recebe conversa, nem pela distribuição automática.
+  def synapseos_client_viewer_ids
+    emails = AccountUser.synapseos_client_viewer_emails
+    return [] if emails.empty?
+
+    members.where('LOWER(users.email) IN (?)', emails).ids - account.administrators.ids
   end
 
   def auto_assignment_v2_enabled?
